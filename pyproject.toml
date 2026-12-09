@@ -1,0 +1,22 @@
+[project]
+name = "graphmind"
+version = "0.1.0"
+description = "Local enterprise application intelligence with Relate"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["pydantic==2.14.4", "relate-db==1.6.0"]
+
+[project.scripts]
+graphmind = "graphmind.cli:main"
+
+[dependency-groups]
+dev = ["pytest==9.2.0"]
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+minversion = "9.2"
+testpaths = ["tests"]
+addopts = "--strict-config --strict-markers"
