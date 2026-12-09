@@ -1,0 +1,116 @@
+{
+  "dataset_id": "graphmind-acme-v1",
+  "source_system": "EA_REPOSITORY",
+  "source_kind": "SYNTHETIC",
+  "observed_at": "2026-12-01T00:00:00Z",
+  "records": [
+    {
+      "id": "K01",
+      "name": "Customer profile management",
+      "weight": 3,
+      "mandatory": true
+    },
+    {
+      "id": "K02",
+      "name": "Customer case management",
+      "weight": 2,
+      "mandatory": true
+    },
+    {
+      "id": "K03",
+      "name": "Offline branch servicing",
+      "weight": 3,
+      "mandatory": true
+    },
+    {
+      "id": "K04",
+      "name": "Loan origination",
+      "weight": 3,
+      "mandatory": true
+    },
+    {
+      "id": "K05",
+      "name": "Loan servicing",
+      "weight": 3,
+      "mandatory": true
+    },
+    {
+      "id": "K06",
+      "name": "Credit assessment",
+      "weight": 3,
+      "mandatory": true
+    },
+    {
+      "id": "K07",
+      "name": "Payment processing",
+      "weight": 3,
+      "mandatory": true
+    },
+    {
+      "id": "K08",
+      "name": "Customer notifications",
+      "weight": 2,
+      "mandatory": true
+    },
+    {
+      "id": "K09",
+      "name": "Customer analytics reporting",
+      "weight": 2,
+      "mandatory": false
+    },
+    {
+      "id": "K10",
+      "name": "Regulatory reporting",
+      "weight": 3,
+      "mandatory": true
+    },
+    {
+      "id": "K11",
+      "name": "Identity and authentication",
+      "weight": 3,
+      "mandatory": true
+    },
+    {
+      "id": "K12",
+      "name": "API integration",
+      "weight": 2,
+      "mandatory": true
+    },
+    {
+      "id": "K13",
+      "name": "Marketing campaigns",
+      "weight": 1,
+      "mandatory": false
+    },
+    {
+      "id": "K14",
+      "name": "Financial ledger",
+      "weight": 3,
+      "mandatory": true
+    },
+    {
+      "id": "K15",
+      "name": "Analytical data platform",
+      "weight": 2,
+      "mandatory": true
+    },
+    {
+      "id": "K16",
+      "name": "Digital self-service",
+      "weight": 3,
+      "mandatory": true
+    },
+    {
+      "id": "K17",
+      "name": "Customer master data",
+      "weight": 3,
+      "mandatory": true
+    },
+    {
+      "id": "K18",
+      "name": "Credit bureau connectivity",
+      "weight": 2,
+      "mandatory": true
+    }
+  ]
+}

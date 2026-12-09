@@ -1,0 +1,88 @@
+{
+  "dataset_id": "graphmind-acme-v1",
+  "snapshot_id": "baseline-v1",
+  "as_of": "2026-12-01T00:00:00Z",
+  "enterprise": "Acme Financial Services (fictional)",
+  "currency": "USD",
+  "description": "Synthetic enterprise metadata; no real organizations or personal data.",
+  "files": [
+    {
+      "name": "applications",
+      "path": "applications.json",
+      "record_count": 20,
+      "sha256": "48f3aa6d640dcb24c0b381035ca10e2378d2a910f420d8bf0d17c87a56cb9629"
+    },
+    {
+      "name": "owners",
+      "path": "owners.json",
+      "record_count": 9,
+      "sha256": "47af25fc809c70e8d67e2b26519f1ac6e90acf01c8b9f0c8f21bdee58d527804"
+    },
+    {
+      "name": "capabilities",
+      "path": "capabilities.json",
+      "record_count": 18,
+      "sha256": "6bfc9a783c76f290a05982fe288dc0aea027df022835cb2c25a40ddaf48db9f3"
+    },
+    {
+      "name": "application_capabilities",
+      "path": "application_capabilities.json",
+      "record_count": 28,
+      "sha256": "631046c9bd438c0efdda2f1b6c58f43789251754906d8febb22fad7797ddfc7d"
+    },
+    {
+      "name": "integrations",
+      "path": "integrations.json",
+      "record_count": 42,
+      "sha256": "b92fbe704a73a2d103d7d898c19981c76be99615c76233689e87fa6ae891b882"
+    },
+    {
+      "name": "resources",
+      "path": "resources.json",
+      "record_count": 9,
+      "sha256": "ed953aa1e8b8686f04d6213a706f5844ed9ae5888b415c1b8b5348d3fb3b9fae"
+    },
+    {
+      "name": "application_resources",
+      "path": "application_resources.json",
+      "record_count": 17,
+      "sha256": "0971f4709c0e43aba4ab8702af7eef28c9420542b29f30adeb90ecaea655b7e8"
+    },
+    {
+      "name": "controls",
+      "path": "controls.json",
+      "record_count": 7,
+      "sha256": "cfbf0d81f211ac8989b07cf99c9b9983489dbc2ccc829a6ef8f0229de3e7b6a3"
+    },
+    {
+      "name": "application_controls",
+      "path": "application_controls.json",
+      "record_count": 15,
+      "sha256": "7d3f3b7d17d88266e139d26cfd7cd45345b4f8e7bbba2c0ee1e3fa2a18339216"
+    },
+    {
+      "name": "processes",
+      "path": "processes.json",
+      "record_count": 6,
+      "sha256": "7ce523f43c3b852bf472dcf3c3363bbdf71a12adbe36331702068038c97fb40e"
+    },
+    {
+      "name": "process_steps",
+      "path": "process_steps.json",
+      "record_count": 17,
+      "sha256": "03fed7c742039f0a8421c7cccabb5a097691ceb9ffa40eba31896949239f8ebe"
+    },
+    {
+      "name": "migration_options",
+      "path": "migration_options.json",
+      "record_count": 3,
+      "sha256": "54e3d5655a29686328187bb6d36811552c3585c2279cd48b969d775572d6f328"
+    },
+    {
+      "name": "coverage",
+      "path": "coverage.json",
+      "record_count": 12,
+      "sha256": "324622b79678a19a9ec79a8c1733b1518dcdc13c396717b1e45172e66cd1d116"
+    }
+  ]
+}

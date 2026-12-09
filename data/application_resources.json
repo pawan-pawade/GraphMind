@@ -1,0 +1,127 @@
+{
+  "dataset_id": "graphmind-acme-v1",
+  "source_system": "INFRA_INVENTORY",
+  "source_kind": "SYNTHETIC",
+  "observed_at": "2026-12-01T00:00:00Z",
+  "records": [
+    {
+      "id": "AR001",
+      "application_id": "A05",
+      "resource_id": "R01",
+      "required": true,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "AR002",
+      "application_id": "A04",
+      "resource_id": "R01",
+      "required": true,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "AR003",
+      "application_id": "A03",
+      "resource_id": "R02",
+      "required": true,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "AR004",
+      "application_id": "A06",
+      "resource_id": "R03",
+      "required": true,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "AR005",
+      "application_id": "A07",
+      "resource_id": "R03",
+      "required": true,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "AR006",
+      "application_id": "A07",
+      "resource_id": "R04",
+      "required": true,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "AR007",
+      "application_id": "A10",
+      "resource_id": "R04",
+      "required": true,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "AR008",
+      "application_id": "A11",
+      "resource_id": "R04",
+      "required": true,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "AR009",
+      "application_id": "A13",
+      "resource_id": "R04",
+      "required": true,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "AR010",
+      "application_id": "A13",
+      "resource_id": "R05",
+      "required": true,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "AR011",
+      "application_id": "A01",
+      "resource_id": "R06",
+      "required": true,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "AR012",
+      "application_id": "A08",
+      "resource_id": "R06",
+      "required": true,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "AR013",
+      "application_id": "A17",
+      "resource_id": "R06",
+      "required": true,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "AR014",
+      "application_id": "A15",
+      "resource_id": "R07",
+      "required": true,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "AR015",
+      "application_id": "A18",
+      "resource_id": "R08",
+      "required": true,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "AR016",
+      "application_id": "A12",
+      "resource_id": "R09",
+      "required": true,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "AR017",
+      "application_id": "A19",
+      "resource_id": "R05",
+      "required": false,
+      "status": "ACTIVE"
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "snapshot_id": "baseline-v1",
+  "candidate_order": [
+    {
+      "source_id": "A12",
+      "target_id": "A11",
+      "weighted_overlap": 1.0,
+      "source_coverage": 1.0
+    },
+    {
+      "source_id": "A18",
+      "target_id": "A19",
+      "weighted_overlap": 1.0,
+      "source_coverage": 1.0
+    },
+    {
+      "source_id": "A03",
+      "target_id": "A04",
+      "weighted_overlap": 0.625,
+      "source_coverage": 0.625
+    }
+  ],
+  "consolidation": [
+    {
+      "source_id": "A03",
+      "target_id": "A04",
+      "decision": "BLOCKED",
+      "mandatory_capability_gaps": [
+        "K03"
+      ],
+      "mandatory_control_gaps": [
+        {
+          "control_id": "C02",
+          "scope": "branch_records"
+        }
+      ],
+      "required_inbound_integration_ids": [
+        "I029",
+        "I033"
+      ],
+      "required_process_step_ids": [
+        "S005"
+      ],
+      "gross_avoided_annual_cost_usd": 240000,
+      "target_incremental_annual_cost_usd": 70000,
+      "net_annual_savings_usd": 170000,
+      "one_time_migration_cost_usd": 300000,
+      "payback_months_display": 21.2,
+      "three_year_net_benefit_usd": 210000
+    },
+    {
+      "source_id": "A12",
+      "target_id": "A11",
+      "decision": "CONDITIONAL",
+      "mandatory_capability_gaps": [],
+      "mandatory_control_gaps": [],
+      "required_inbound_integration_ids": [
+        "I010",
+        "I037"
+      ],
+      "required_process_step_ids": [
+        "S007",
+        "S012"
+      ],
+      "gross_avoided_annual_cost_usd": 95000,
+      "target_incremental_annual_cost_usd": 25000,
+      "net_annual_savings_usd": 70000,
+      "one_time_migration_cost_usd": 60000,
+      "payback_months_display": 10.3,
+      "three_year_net_benefit_usd": 150000
+    },
+    {
+      "source_id": "A18",
+      "target_id": "A19",
+      "decision": "READY_FOR_PLANNING",
+      "mandatory_capability_gaps": [],
+      "mandatory_control_gaps": [],
+      "required_inbound_integration_ids": [],
+      "required_process_step_ids": [],
+      "optional_process_step_ids": [
+        "S014"
+      ],
+      "gross_avoided_annual_cost_usd": 80000,
+      "target_incremental_annual_cost_usd": 15000,
+      "net_annual_savings_usd": 65000,
+      "one_time_migration_cost_usd": 40000,
+      "payback_months_display": 7.4,
+      "three_year_net_benefit_usd": 155000
+    }
+  ],
+  "retirement": [
+    {
+      "application_id": "A03",
+      "decision": "BLOCKED",
+      "required_inbound_integration_ids": [
+        "I029",
+        "I033"
+      ],
+      "required_process_step_ids": [
+        "S005"
+      ],
+      "unique_mandatory_capabilities": [
+        "K03"
+      ],
+      "sole_mandatory_controls": [
+        {
+          "control_id": "C02",
+          "scope": "branch_records"
+        }
+      ]
+    },
+    {
+      "application_id": "A12",
+      "decision": "BLOCKED",
+      "required_inbound_integration_ids": [
+        "I010",
+        "I037"
+      ],
+      "required_process_step_ids": [
+        "S007",
+        "S012"
+      ],
+      "unique_mandatory_capabilities": [],
+      "sole_mandatory_controls": []
+    },
+    {
+      "application_id": "A18",
+      "decision": "REVIEW_REQUIRED",
+      "required_inbound_integration_ids": [],
+      "required_process_step_ids": [],
+      "optional_process_step_ids": [
+        "S014"
+      ],
+      "unique_mandatory_capabilities": [],
+      "sole_mandatory_controls": []
+    }
+  ],
+  "after_change": {
+    "snapshot_id": "after-ch001",
+    "root_id": "A12",
+    "required_impacted_ids": [
+      "A03",
+      "A13",
+      "A14",
+      "A18",
+      "A19"
+    ],
+    "potential_only_ids": [],
+    "direct_required_consumer_ids": [
+      "A03"
+    ],
+    "required_inbound_integration_ids": [
+      "I010"
+    ],
+    "required_process_step_ids": [
+      "S007",
+      "S012"
+    ],
+    "consolidation_decision": "CONDITIONAL",
+    "retirement_decision": "BLOCKED",
+    "graph_nodes": 145,
+    "graph_edges": 310
+  }
+}

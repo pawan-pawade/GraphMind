@@ -1,0 +1,53 @@
+{
+  "dataset_id": "graphmind-acme-v1",
+  "source_system": "CMDB",
+  "source_kind": "SYNTHETIC",
+  "observed_at": "2026-12-01T00:00:00Z",
+  "records": [
+    {
+      "id": "O01",
+      "name": "Digital Platform Team",
+      "domain": "Digital"
+    },
+    {
+      "id": "O02",
+      "name": "Customer Systems Team",
+      "domain": "Customer"
+    },
+    {
+      "id": "O03",
+      "name": "Lending Systems Team",
+      "domain": "Lending"
+    },
+    {
+      "id": "O04",
+      "name": "Credit Risk Team",
+      "domain": "Risk"
+    },
+    {
+      "id": "O05",
+      "name": "Payments Team",
+      "domain": "Payments"
+    },
+    {
+      "id": "O06",
+      "name": "Shared Platform Team",
+      "domain": "Platform"
+    },
+    {
+      "id": "O07",
+      "name": "Data and Analytics Team",
+      "domain": "Data"
+    },
+    {
+      "id": "O08",
+      "name": "Finance Systems Team",
+      "domain": "Finance"
+    },
+    {
+      "id": "O09",
+      "name": "Marketing Technology Team",
+      "domain": "Marketing"
+    }
+  ]
+}

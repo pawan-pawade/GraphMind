@@ -1,0 +1,71 @@
+{
+  "dataset_id": "graphmind-acme-v1",
+  "source_system": "INFRA_INVENTORY",
+  "source_kind": "SYNTHETIC",
+  "observed_at": "2026-12-01T00:00:00Z",
+  "records": [
+    {
+      "id": "R01",
+      "name": "Customer PostgreSQL",
+      "resource_type": "DATABASE",
+      "environment": "PROD",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "R02",
+      "name": "Legacy CRM Oracle",
+      "resource_type": "DATABASE",
+      "environment": "PROD",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "R03",
+      "name": "Lending PostgreSQL",
+      "resource_type": "DATABASE",
+      "environment": "PROD",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "R04",
+      "name": "Enterprise Kafka",
+      "resource_type": "MESSAGE_BROKER",
+      "environment": "PROD",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "R05",
+      "name": "Lakehouse Object Storage",
+      "resource_type": "OBJECT_STORAGE",
+      "environment": "PROD",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "R06",
+      "name": "Shared Kubernetes",
+      "resource_type": "COMPUTE",
+      "environment": "PROD",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "R07",
+      "name": "Finance Oracle",
+      "resource_type": "DATABASE",
+      "environment": "PROD",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "R08",
+      "name": "Legacy Reporting VM",
+      "resource_type": "COMPUTE",
+      "environment": "PROD",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "R09",
+      "name": "SMS Relay",
+      "resource_type": "NETWORK_SERVICE",
+      "environment": "PROD",
+      "status": "ACTIVE"
+    }
+  ]
+}

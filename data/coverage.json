@@ -1,0 +1,92 @@
+{
+  "dataset_id": "graphmind-acme-v1",
+  "source_system": "DEMO_MANIFEST",
+  "source_kind": "SYNTHETIC",
+  "observed_at": "2026-12-01T00:00:00Z",
+  "records": [
+    {
+      "id": "CV01",
+      "area": "applications",
+      "status": "COMPLETE",
+      "scope": "ALL_ACTIVE_PROD_APPLICATIONS",
+      "as_of": "2026-12-01T00:00:00Z"
+    },
+    {
+      "id": "CV02",
+      "area": "integrations",
+      "status": "COMPLETE",
+      "scope": "ALL_ACTIVE_PROD_APPLICATIONS",
+      "as_of": "2026-12-01T00:00:00Z"
+    },
+    {
+      "id": "CV03",
+      "area": "capabilities",
+      "status": "COMPLETE",
+      "scope": "ALL_ACTIVE_PROD_APPLICATIONS",
+      "as_of": "2026-12-01T00:00:00Z"
+    },
+    {
+      "id": "CV04",
+      "area": "application_capabilities",
+      "status": "COMPLETE",
+      "scope": "ALL_ACTIVE_PROD_APPLICATIONS",
+      "as_of": "2026-12-01T00:00:00Z"
+    },
+    {
+      "id": "CV05",
+      "area": "resources",
+      "status": "COMPLETE",
+      "scope": "ALL_ACTIVE_PROD_APPLICATIONS",
+      "as_of": "2026-12-01T00:00:00Z"
+    },
+    {
+      "id": "CV06",
+      "area": "application_resources",
+      "status": "COMPLETE",
+      "scope": "ALL_ACTIVE_PROD_APPLICATIONS",
+      "as_of": "2026-12-01T00:00:00Z"
+    },
+    {
+      "id": "CV07",
+      "area": "controls",
+      "status": "COMPLETE",
+      "scope": "ALL_ACTIVE_PROD_APPLICATIONS",
+      "as_of": "2026-12-01T00:00:00Z"
+    },
+    {
+      "id": "CV08",
+      "area": "application_controls",
+      "status": "COMPLETE",
+      "scope": "ALL_ACTIVE_PROD_APPLICATIONS",
+      "as_of": "2026-12-01T00:00:00Z"
+    },
+    {
+      "id": "CV09",
+      "area": "processes",
+      "status": "COMPLETE",
+      "scope": "ALL_ACTIVE_PROD_APPLICATIONS",
+      "as_of": "2026-12-01T00:00:00Z"
+    },
+    {
+      "id": "CV10",
+      "area": "process_steps",
+      "status": "COMPLETE",
+      "scope": "ALL_ACTIVE_PROD_APPLICATIONS",
+      "as_of": "2026-12-01T00:00:00Z"
+    },
+    {
+      "id": "CV11",
+      "area": "owners",
+      "status": "COMPLETE",
+      "scope": "ALL_ACTIVE_PROD_APPLICATIONS",
+      "as_of": "2026-12-01T00:00:00Z"
+    },
+    {
+      "id": "CV12",
+      "area": "migration_options",
+      "status": "COMPLETE",
+      "scope": "ALL_ACTIVE_PROD_APPLICATIONS",
+      "as_of": "2026-12-01T00:00:00Z"
+    }
+  ]
+}

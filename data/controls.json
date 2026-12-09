@@ -1,0 +1,50 @@
+{
+  "dataset_id": "graphmind-acme-v1",
+  "source_system": "CONTROL_REGISTER",
+  "source_kind": "SYNTHETIC",
+  "observed_at": "2026-12-01T00:00:00Z",
+  "records": [
+    {
+      "id": "C01",
+      "name": "Customer privacy access control",
+      "category": "PRIVACY",
+      "mandatory": true
+    },
+    {
+      "id": "C02",
+      "name": "Branch records retention",
+      "category": "REGULATORY",
+      "mandatory": true
+    },
+    {
+      "id": "C03",
+      "name": "Communication consent",
+      "category": "PRIVACY",
+      "mandatory": true
+    },
+    {
+      "id": "C04",
+      "name": "Reporting audit retention",
+      "category": "AUDIT",
+      "mandatory": true
+    },
+    {
+      "id": "C05",
+      "name": "Financial reconciliation",
+      "category": "FINANCE",
+      "mandatory": true
+    },
+    {
+      "id": "C06",
+      "name": "Authentication assurance",
+      "category": "SECURITY",
+      "mandatory": true
+    },
+    {
+      "id": "C07",
+      "name": "Credit decision audit trail",
+      "category": "REGULATORY",
+      "mandatory": true
+    }
+  ]
+}

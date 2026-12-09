@@ -1,0 +1,161 @@
+{
+  "dataset_id": "graphmind-acme-v1",
+  "source_system": "PROCESS_REPOSITORY",
+  "source_kind": "SYNTHETIC",
+  "observed_at": "2026-12-01T00:00:00Z",
+  "records": [
+    {
+      "id": "S001",
+      "process_id": "P01",
+      "sequence": 1,
+      "name": "Submit application",
+      "application_id": "A01",
+      "required": true,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "S002",
+      "process_id": "P01",
+      "sequence": 2,
+      "name": "Verify customer master",
+      "application_id": "A05",
+      "required": true,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "S003",
+      "process_id": "P01",
+      "sequence": 3,
+      "name": "Process loan application",
+      "application_id": "A06",
+      "required": true,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "S004",
+      "process_id": "P01",
+      "sequence": 4,
+      "name": "Assess credit",
+      "application_id": "A08",
+      "required": true,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "S005",
+      "process_id": "P02",
+      "sequence": 1,
+      "name": "Capture branch service request",
+      "application_id": "A03",
+      "required": true,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "S006",
+      "process_id": "P02",
+      "sequence": 2,
+      "name": "Resolve master identity",
+      "application_id": "A05",
+      "required": true,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "S007",
+      "process_id": "P02",
+      "sequence": 3,
+      "name": "Send branch confirmation",
+      "application_id": "A12",
+      "required": true,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "S008",
+      "process_id": "P03",
+      "sequence": 1,
+      "name": "Prepare analytical dataset",
+      "application_id": "A13",
+      "required": true,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "S009",
+      "process_id": "P03",
+      "sequence": 2,
+      "name": "Reconcile ledger",
+      "application_id": "A15",
+      "required": true,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "S010",
+      "process_id": "P03",
+      "sequence": 3,
+      "name": "Publish regulatory report",
+      "application_id": "A14",
+      "required": true,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "S011",
+      "process_id": "P04",
+      "sequence": 1,
+      "name": "Select campaign audience",
+      "application_id": "A20",
+      "required": true,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "S012",
+      "process_id": "P04",
+      "sequence": 2,
+      "name": "Send campaign SMS",
+      "application_id": "A12",
+      "required": true,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "S013",
+      "process_id": "P05",
+      "sequence": 1,
+      "name": "Review analytics",
+      "application_id": "A19",
+      "required": true,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "S014",
+      "process_id": "P05",
+      "sequence": 2,
+      "name": "Optional legacy comparison",
+      "application_id": "A18",
+      "required": false,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "S015",
+      "process_id": "P06",
+      "sequence": 1,
+      "name": "Initiate payment",
+      "application_id": "A02",
+      "required": true,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "S016",
+      "process_id": "P06",
+      "sequence": 2,
+      "name": "Process payment",
+      "application_id": "A10",
+      "required": true,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "S017",
+      "process_id": "P06",
+      "sequence": 3,
+      "name": "Post ledger",
+      "application_id": "A15",
+      "required": true,
+      "status": "ACTIVE"
+    }
+  ]
+}

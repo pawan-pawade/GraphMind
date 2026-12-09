@@ -1,0 +1,50 @@
+{
+  "dataset_id": "graphmind-acme-v1",
+  "source_system": "PROCESS_REPOSITORY",
+  "source_kind": "SYNTHETIC",
+  "observed_at": "2026-12-01T00:00:00Z",
+  "records": [
+    {
+      "id": "P01",
+      "name": "Digital Loan Application",
+      "owner_id": "O03",
+      "criticality": "CRITICAL",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "P02",
+      "name": "Branch Customer Servicing",
+      "owner_id": "O02",
+      "criticality": "HIGH",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "P03",
+      "name": "Regulatory Reporting",
+      "owner_id": "O08",
+      "criticality": "CRITICAL",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "P04",
+      "name": "Marketing Campaign Delivery",
+      "owner_id": "O09",
+      "criticality": "MEDIUM",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "P05",
+      "name": "Customer Analytics Review",
+      "owner_id": "O07",
+      "criticality": "MEDIUM",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "P06",
+      "name": "Payment Processing",
+      "owner_id": "O05",
+      "criticality": "CRITICAL",
+      "status": "ACTIVE"
+    }
+  ]
+}

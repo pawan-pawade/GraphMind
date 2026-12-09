@@ -1,0 +1,25 @@
+{
+  "change_id": "CH_BAD",
+  "base_snapshot_id": "baseline-v1",
+  "new_snapshot_id": "bad-snapshot",
+  "observed_at": "2026-12-02T00:00:00Z",
+  "operations": [
+    {
+      "operation": "INSERT",
+      "dataset": "integrations",
+      "record": {
+        "id": "I999",
+        "consumer_id": "A20",
+        "provider_id": "A999",
+        "name": "Campaign notifications migrated",
+        "integration_type": "API",
+        "status": "ACTIVE",
+        "required": true,
+        "frequency": "ON_DEMAND",
+        "interface_contract": "contract-043",
+        "data_classification": "CONFIDENTIAL",
+        "owner_id": "O09"
+      }
+    }
+  ]
+}

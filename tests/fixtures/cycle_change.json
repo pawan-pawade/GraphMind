@@ -1,0 +1,25 @@
+{
+  "change_id": "CH_CYCLE",
+  "base_snapshot_id": "baseline-v1",
+  "new_snapshot_id": "cycle-test",
+  "observed_at": "2026-12-02T00:00:00Z",
+  "operations": [
+    {
+      "operation": "INSERT",
+      "dataset": "integrations",
+      "record": {
+        "id": "I900",
+        "consumer_id": "A05",
+        "provider_id": "A01",
+        "name": "Synthetic cycle test",
+        "integration_type": "API",
+        "status": "ACTIVE",
+        "required": true,
+        "frequency": "ON_DEMAND",
+        "interface_contract": "contract-900",
+        "data_classification": "CONFIDENTIAL",
+        "owner_id": "O02"
+      }
+    }
+  ]
+}

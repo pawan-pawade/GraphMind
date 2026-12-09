@@ -1,0 +1,204 @@
+{
+  "dataset_id": "graphmind-acme-v1",
+  "source_system": "EA_REPOSITORY",
+  "source_kind": "SYNTHETIC",
+  "observed_at": "2026-12-01T00:00:00Z",
+  "records": [
+    {
+      "id": "AC001",
+      "application_id": "A01",
+      "capability_id": "K16",
+      "role": "PRIMARY",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "AC002",
+      "application_id": "A02",
+      "capability_id": "K16",
+      "role": "PRIMARY",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "AC003",
+      "application_id": "A03",
+      "capability_id": "K01",
+      "role": "PRIMARY",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "AC004",
+      "application_id": "A03",
+      "capability_id": "K02",
+      "role": "PRIMARY",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "AC005",
+      "application_id": "A03",
+      "capability_id": "K03",
+      "role": "PRIMARY",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "AC006",
+      "application_id": "A04",
+      "capability_id": "K01",
+      "role": "PRIMARY",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "AC007",
+      "application_id": "A04",
+      "capability_id": "K02",
+      "role": "PRIMARY",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "AC008",
+      "application_id": "A05",
+      "capability_id": "K17",
+      "role": "PRIMARY",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "AC009",
+      "application_id": "A06",
+      "capability_id": "K04",
+      "role": "PRIMARY",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "AC010",
+      "application_id": "A07",
+      "capability_id": "K05",
+      "role": "PRIMARY",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "AC011",
+      "application_id": "A08",
+      "capability_id": "K06",
+      "role": "PRIMARY",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "AC012",
+      "application_id": "A09",
+      "capability_id": "K18",
+      "role": "PRIMARY",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "AC013",
+      "application_id": "A10",
+      "capability_id": "K07",
+      "role": "PRIMARY",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "AC014",
+      "application_id": "A11",
+      "capability_id": "K08",
+      "role": "PRIMARY",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "AC015",
+      "application_id": "A12",
+      "capability_id": "K08",
+      "role": "PRIMARY",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "AC016",
+      "application_id": "A13",
+      "capability_id": "K15",
+      "role": "PRIMARY",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "AC017",
+      "application_id": "A14",
+      "capability_id": "K10",
+      "role": "PRIMARY",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "AC018",
+      "application_id": "A15",
+      "capability_id": "K14",
+      "role": "PRIMARY",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "AC019",
+      "application_id": "A16",
+      "capability_id": "K11",
+      "role": "PRIMARY",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "AC020",
+      "application_id": "A17",
+      "capability_id": "K12",
+      "role": "PRIMARY",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "AC021",
+      "application_id": "A18",
+      "capability_id": "K09",
+      "role": "PRIMARY",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "AC022",
+      "application_id": "A19",
+      "capability_id": "K09",
+      "role": "PRIMARY",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "AC023",
+      "application_id": "A20",
+      "capability_id": "K13",
+      "role": "PRIMARY",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "AC024",
+      "application_id": "A01",
+      "capability_id": "K01",
+      "role": "SUPPORTING",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "AC025",
+      "application_id": "A02",
+      "capability_id": "K01",
+      "role": "SUPPORTING",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "AC026",
+      "application_id": "A13",
+      "capability_id": "K09",
+      "role": "SUPPORTING",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "AC027",
+      "application_id": "A20",
+      "capability_id": "K08",
+      "role": "SUPPORTING",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "AC028",
+      "application_id": "A04",
+      "capability_id": "K17",
+      "role": "SUPPORTING",
+      "status": "ACTIVE"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "dataset_id": "graphmind-acme-v1",
+  "source_system": "EA_ASSESSMENT",
+  "source_kind": "SYNTHETIC",
+  "observed_at": "2026-12-01T00:00:00Z",
+  "records": [
+    {
+      "id": "M01",
+      "source_application_id": "A03",
+      "target_application_id": "A04",
+      "target_incremental_annual_cost_usd": 70000,
+      "one_time_migration_cost_usd": 300000,
+      "technical_fit": "UNKNOWN",
+      "data_disposition": "UNKNOWN",
+      "approval_status": "NOT_APPROVED",
+      "notes": "Offline branch support and retention evidence are missing."
+    },
+    {
+      "id": "M02",
+      "source_application_id": "A12",
+      "target_application_id": "A11",
+      "target_incremental_annual_cost_usd": 25000,
+      "one_time_migration_cost_usd": 60000,
+      "technical_fit": "PASS",
+      "data_disposition": "PLANNED",
+      "approval_status": "NOT_APPROVED",
+      "notes": "API mapping and consent retention verified in synthetic assessment; cutover not executed."
+    },
+    {
+      "id": "M03",
+      "source_application_id": "A18",
+      "target_application_id": "A19",
+      "target_incremental_annual_cost_usd": 15000,
+      "one_time_migration_cost_usd": 40000,
+      "technical_fit": "PASS",
+      "data_disposition": "APPROVED_PLAN",
+      "approval_status": "NOT_APPROVED",
+      "notes": "Retention and optional comparison disposition documented; retirement approval pending."
+    }
+  ]
+}

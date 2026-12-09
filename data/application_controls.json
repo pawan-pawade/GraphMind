@@ -1,0 +1,128 @@
+{
+  "dataset_id": "graphmind-acme-v1",
+  "source_system": "CONTROL_REGISTER",
+  "source_kind": "SYNTHETIC",
+  "observed_at": "2026-12-01T00:00:00Z",
+  "records": [
+    {
+      "id": "CT001",
+      "application_id": "A03",
+      "control_id": "C01",
+      "scope": "customer_profile",
+      "implementation_status": "COMPLIANT",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "CT002",
+      "application_id": "A04",
+      "control_id": "C01",
+      "scope": "customer_profile",
+      "implementation_status": "COMPLIANT",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "CT003",
+      "application_id": "A05",
+      "control_id": "C01",
+      "scope": "customer_master",
+      "implementation_status": "COMPLIANT",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "CT004",
+      "application_id": "A03",
+      "control_id": "C02",
+      "scope": "branch_records",
+      "implementation_status": "COMPLIANT",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "CT005",
+      "application_id": "A11",
+      "control_id": "C03",
+      "scope": "customer_messaging",
+      "implementation_status": "COMPLIANT",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "CT006",
+      "application_id": "A12",
+      "control_id": "C03",
+      "scope": "customer_messaging",
+      "implementation_status": "COMPLIANT",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "CT007",
+      "application_id": "A18",
+      "control_id": "C04",
+      "scope": "customer_reporting",
+      "implementation_status": "COMPLIANT",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "CT008",
+      "application_id": "A19",
+      "control_id": "C04",
+      "scope": "customer_reporting",
+      "implementation_status": "COMPLIANT",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "CT009",
+      "application_id": "A14",
+      "control_id": "C04",
+      "scope": "regulatory_reporting",
+      "implementation_status": "COMPLIANT",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "CT010",
+      "application_id": "A15",
+      "control_id": "C05",
+      "scope": "ledger",
+      "implementation_status": "COMPLIANT",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "CT011",
+      "application_id": "A10",
+      "control_id": "C05",
+      "scope": "payments",
+      "implementation_status": "COMPLIANT",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "CT012",
+      "application_id": "A16",
+      "control_id": "C06",
+      "scope": "identity",
+      "implementation_status": "COMPLIANT",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "CT013",
+      "application_id": "A08",
+      "control_id": "C07",
+      "scope": "credit_decision",
+      "implementation_status": "COMPLIANT",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "CT014",
+      "application_id": "A06",
+      "control_id": "C07",
+      "scope": "loan_origination",
+      "implementation_status": "UNKNOWN",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "CT015",
+      "application_id": "A20",
+      "control_id": "C03",
+      "scope": "campaigns",
+      "implementation_status": "COMPLIANT",
+      "status": "ACTIVE"
+    }
+  ]
+}
