@@ -5,7 +5,7 @@ Use this checklist for the owner’s public handoff. Official rules reviewed on 
 ## Repository and verification
 
 - [x] Provide installation, runnable CLI and workspace commands, model configuration, provenance, and store location. [README](../README.md)
-- [x] Include the synthetic sources and acceptance fixtures so reviewers can recreate and inspect the persistent Relate graph.
+- [x] Include the inspectable Relate directory at `storage/submission-store/`, along with the synthetic sources and acceptance fixtures. [Inspect the included store](../README.md#inspect-the-included-relate-directory)
 - [x] Record executed checks and any open P0 acceptance gate. [Implementation status](implementation-status.md)
 - [x] Prepare a runnable CLI rehearsal and a storyboard under two minutes. [Demo script](../scripts/demo.py) · [Recording storyboard](demo.md)
 - [x] Verify a live SMS consolidation assessment with a configured model and persist its grounded result. [Implementation status](implementation-status.md)

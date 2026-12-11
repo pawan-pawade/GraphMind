@@ -43,19 +43,20 @@ uv run --locked graphmind history
 
 Other sample questions include “Impact of Customer MDM”, “Impact of Customer PostgreSQL”, and “Can we retire Legacy Customer Reporting?” The agent defaults to `OFFLINE`, with a deterministic planner and template explanation. In the Agent workspace you can inspect the plan, tool trace, and cited evidence. Use `graphmind --help` or a subcommand’s `--help` for flags and arguments.
 
-### Inspect the persistent graph
+### Inspect the included Relate directory
 
-Relate persists the graph to the `storage/graphmind` directory by default, relative to the working directory. Use `--store` to select a different directory. The store is local and Git-ignored. After stopping the workspace, these commands open it independently and inspect the persisted baseline.
+Directory mode keeps the graph and its snapshots available after GraphMind exits. The repository includes a prebuilt Relate 1.6.0 baseline at `storage/submission-store/`, generated from the synthetic data in `data/`. After setup, you can inspect it immediately without running ingest.
 
 ```bash
-uv run --locked graphmind health --snapshot baseline-v1
+uv run --locked graphmind health --store storage/submission-store
+uv run --locked graphmind impact A05 --store storage/submission-store
 relate --version
 relate query 'MATCH (a:Application {snapshot_id: $snapshot}) RETURN count(a) AS applications' \
-  --database storage/graphmind --read-only --param snapshot=baseline-v1 \
+  --database storage/submission-store --read-only --param snapshot=baseline-v1 \
   --mode jsonl --max-rows 1 --timeout 2s
 ```
 
-`health` reports the current and selected snapshots and their graph counts. The baseline has 144 nodes, 306 relationships, and 41 active integrations. `graphmind reset-demo --confirm` selects the baseline and retains published snapshots and assessment history.
+The baseline has 144 nodes, 306 relationships, and 41 active integrations. Use the default Git-ignored directory, `storage/graphmind/`, for the workspace and for commands that write changes or assessments. `graphmind reset-demo --confirm` selects the baseline in that working store and retains published snapshots and assessment history.
 
 ## Configure a live model
 

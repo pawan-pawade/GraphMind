@@ -6,7 +6,9 @@ __pycache__/
 .ruff_cache/
 *.egg-info/
 logs/
-storage/
+/storage/*
+!/storage/submission-store/
+/storage/submission-store/**/.relate.writer
 *.swp
 *.swo
 /GraphMind*.mp4

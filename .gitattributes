@@ -1,0 +1,2 @@
+/storage/submission-store/**/*.parquet binary
+/storage/submission-store/wal/*.log binary
