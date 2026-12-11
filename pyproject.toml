@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Local enterprise application intelligence with Relate"
 readme = "README.md"
 requires-python = ">=3.11"
-dependencies = ["pydantic==2.14.4", "relate-db==1.6.0"]
+dependencies = ["pydantic==2.14.4", "relate-db==1.6.0", "streamlit==1.68.0"]
 
 [project.scripts]
 graphmind = "graphmind.cli:main"

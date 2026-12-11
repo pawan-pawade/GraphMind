@@ -7,3 +7,9 @@ __pycache__/
 *.egg-info/
 logs/
 storage/
+*.swp
+*.swo
+/GraphMind*.mp4
+
+.env
+!.env.example

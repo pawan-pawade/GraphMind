@@ -88,14 +88,60 @@ class SnapshotRepository:
             raise GraphStateError("SNAPSHOT_NOT_FOUND", f"No {target} exists in this store")
         return snapshot
 
+    def baseline(self) -> SnapshotInfo:
+        rows = self._graph.execute("MATCH (snapshot:Snapshot) WHERE snapshot.parent_snapshot_id IS NULL " + SNAPSHOT_FIELDS)
+        if len(rows) != 1:
+            raise GraphStateError("BASELINE_UNAVAILABLE", "The store must contain exactly one baseline snapshot.")
+        return SnapshotInfo(**rows[0])
+
+    def list(self) -> list[dict]:
+        return self._graph.execute("""
+            MATCH (s:Snapshot)
+            RETURN s.id AS snapshot_id, s.as_of AS as_of, s.is_current AS is_current,
+                   s.parent_snapshot_id AS parent_snapshot_id, s.change_id AS change_id,
+                   s.coverage_assumption AS coverage_assumption, s.published_at AS published_at
+            ORDER BY is_current DESC, published_at DESC, snapshot_id LIMIT 100
+        """)
+
+    def properties(self, snapshot_id: str) -> dict:
+        rows = self._graph.execute(
+            "MATCH (s:Snapshot {id: $id, snapshot_id: $id}) RETURN properties(s) AS snapshot LIMIT 2", {"id": snapshot_id},
+        )
+        if len(rows) != 1:
+            raise GraphStateError("SNAPSHOT_NOT_FOUND", f"No unique snapshot {snapshot_id!r} exists in this store.")
+        return rows[0]["snapshot"]
+
+    def change(self, change_id: str) -> dict | None:
+        rows = self._graph.execute(
+            "MATCH (s:Snapshot {change_id: $id}) RETURN properties(s) AS snapshot LIMIT 2", {"id": change_id},
+        )
+        if len(rows) > 1:
+            raise GraphStateError("CHANGE_ID_CONFLICT", "More than one snapshot has this change ID.")
+        return rows[0]["snapshot"] if rows else None
+
+    def select_current(self, snapshot_id: str) -> SnapshotInfo:
+        """Switch the current pointer inside the caller's transaction."""
+        current = self.select()
+        if current.snapshot_id != snapshot_id:
+            rows = self._graph.execute("""
+                MATCH (previous:Snapshot {id: $old, snapshot_id: $old, is_current: true}),
+                      (next:Snapshot {id: $new, snapshot_id: $new})
+                SET previous.is_current = false, next.is_current = true
+                RETURN count(next) AS selected
+            """, {"old": current.snapshot_id, "new": snapshot_id})
+            if rows[0]["selected"] != 1:
+                raise GraphStateError("SNAPSHOT_SWITCH_FAILED", "Could not select the requested snapshot.")
+        return self.select()
+
     def counts(self, snapshot_id: str) -> GraphCounts:
         parameters = {"snapshot_id": snapshot_id}
         nodes = self._graph.execute(
-            "MATCH (n {snapshot_id: $snapshot_id}) RETURN count(n) AS nodes", parameters
+            "MATCH (n {snapshot_id: $snapshot_id}) WHERE NOT n:Assessment RETURN count(n) AS nodes", parameters
         )[0]
         relationships = self._graph.execute(
             """
             MATCH ({snapshot_id: $snapshot_id})-[r {snapshot_id: $snapshot_id}]->({snapshot_id: $snapshot_id})
+            WHERE NOT type(r) IN ['ASSESSES', 'USES_SNAPSHOT']
             RETURN count(r) AS relationships
             """,
             parameters,
@@ -126,13 +172,24 @@ class SnapshotRepository:
                     "SNAPSHOT_CONFLICT", f"Snapshot {snapshot.snapshot_id!r} already has a different manifest"
                 )
 
-            counts = self.counts(snapshot.snapshot_id)
-            if counts.nodes != sum(map(len, projection.nodes.values())) or counts.relationships != sum(
-                map(len, projection.relationships.values())
-            ):
-                raise GraphStateError("GRAPH_COUNT_MISMATCH", "Stored graph counts differ from the validated projection")
+            counts = self.verify_projection(projection)
 
         return snapshot, counts, created
+
+    def verify_projection(self, projection: Projection) -> GraphCounts:
+        counts = self.counts(projection.snapshot_id)
+        if counts.nodes != sum(map(len, projection.nodes.values())) or counts.relationships != sum(
+            map(len, projection.relationships.values())
+        ):
+            raise GraphStateError("GRAPH_COUNT_MISMATCH", "Stored graph counts differ from the validated projection")
+        return counts
+
+    def write_child(self, projection: Projection) -> GraphCounts:
+        """Write and verify a new child inside the caller's transaction."""
+        if self._find(projection.snapshot_id) is not None:
+            raise GraphStateError("SNAPSHOT_CONFLICT", f"Snapshot {projection.snapshot_id!r} already exists.")
+        self._write_projection(projection)
+        return self.verify_projection(projection)
 
     def _write_projection(self, projection: Projection) -> None:
         for label, rows in projection.nodes.items():

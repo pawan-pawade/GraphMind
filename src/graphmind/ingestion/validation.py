@@ -2,7 +2,7 @@
 
 import hashlib
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path, PureWindowsPath
 from typing import TypeVar
 
@@ -40,10 +40,20 @@ class ValidatedSource:
 
 
 @dataclass(frozen=True)
+class RecordOrigin:
+    file: str
+    source_system: str
+    source_kind: str
+    observed_at: str
+    record_id: str
+
+
+@dataclass(frozen=True)
 class ValidatedSnapshot:
     manifest_path: Path
     manifest: Manifest
     sources: dict[SourceName, ValidatedSource]
+    origins: dict[str, RecordOrigin] = field(default_factory=dict)
 
     @property
     def source_counts(self) -> dict[str, int]:
@@ -169,7 +179,7 @@ def _read_envelopes(manifest_path: Path, manifest: Manifest) -> dict[SourceName,
 
 
 def _validate_records(
-    manifest: Manifest, envelopes: dict[SourceName, tuple[str, SourceEnvelope]]
+    manifest: Manifest, envelopes: dict[SourceName, tuple[str, SourceEnvelope]], origins: dict[str, RecordOrigin]
 ) -> dict[SourceName, ValidatedSource]:
     seen_ids: dict[str, str] = {}
     sources = {}
@@ -179,7 +189,9 @@ def _validate_records(
         seen_keys = set()
         for index, raw in enumerate(envelope.records):
             raw_id = raw.get("id") if isinstance(raw, dict) else None
-            record = _model(SOURCE_MODELS[name], raw, file, str(raw_id or f"records[{index}]"))
+            origin = origins.get(raw_id) if isinstance(raw_id, str) else None
+            record_file = origin.file if origin else file
+            record = _model(SOURCE_MODELS[name], raw, record_file, str(raw_id or f"records[{index}]"))
             if record.id in seen_ids:
                 raise SnapshotValidationError(
                     "DUPLICATE_ID", file, f"ID also occurs in {seen_ids[record.id]}", record.id
@@ -209,16 +221,33 @@ def _validate_records(
     return sources
 
 
-def _validate_references(sources: dict[SourceName, ValidatedSource]) -> None:
+def _validate_references(sources: dict[SourceName, ValidatedSource], origins: dict[str, RecordOrigin]) -> None:
     ids = {name: {record.id for record in source.records} for name, source in sources.items()}
     for source in sources.values():
         for record in source.records:
             for field, target in REFERENCE_FIELDS.items():
                 value = getattr(record, field, None)
                 if value is not None and value not in ids[target]:
+                    origin = origins.get(record.id)
                     raise SnapshotValidationError(
-                        "DANGLING_REFERENCE", source.file, f"{field} {value!r} is absent from {target}", record.id
+                        "DANGLING_REFERENCE", origin.file if origin else source.file,
+                        f"{field} {value!r} is absent from {target}", record.id
                     )
+
+
+def validate_envelopes(
+    manifest_path: Path, manifest: Manifest, envelopes: dict[SourceName, tuple[str, SourceEnvelope]],
+    *, origins: dict[str, RecordOrigin] | None = None,
+) -> ValidatedSnapshot:
+    """Validate every record and join in an assembled snapshot."""
+    origins = origins or {}
+    sources = _validate_records(manifest, envelopes, origins)
+    _validate_references(sources, origins)
+    return ValidatedSnapshot(manifest_path, manifest, sources, origins)
+
+
+def load_source_model(path: Path, model: type[Model]) -> Model:
+    return _model(model, _read_json(_read_bytes(path, path.name), path.name), path.name)
 
 
 def load_snapshot(manifest_path: Path) -> ValidatedSnapshot:
@@ -227,8 +256,6 @@ def load_snapshot(manifest_path: Path) -> ValidatedSnapshot:
         path = manifest_path.resolve()
     except (OSError, RuntimeError, ValueError) as error:
         raise SnapshotValidationError("INVALID_PATH", str(manifest_path), str(error)) from error
-    manifest = _model(Manifest, _read_json(_read_bytes(path, path.name), path.name), path.name)
+    manifest = load_source_model(path, Manifest)
     envelopes = _read_envelopes(path, manifest)
-    sources = _validate_records(manifest, envelopes)
-    _validate_references(sources)
-    return ValidatedSnapshot(path, manifest, sources)
+    return validate_envelopes(path, manifest, envelopes)

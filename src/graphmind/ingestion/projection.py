@@ -137,13 +137,14 @@ def project_snapshot(snapshot: ValidatedSnapshot) -> Projection:
     for name, source in snapshot.sources.items():
         for record in source.records:
             data = record.model_dump()
+            origin = snapshot.origins.get(record.id)
             provenance = _provenance(
                 snapshot,
-                file=source.file,
-                record_id=record.id,
-                source_system=source.source_system,
-                source_kind=source.source_kind,
-                observed_at=source.observed_at,
+                file=origin.file if origin else source.file,
+                record_id=origin.record_id if origin else record.id,
+                source_system=origin.source_system if origin else source.source_system,
+                source_kind=origin.source_kind if origin else source.source_kind,
+                observed_at=origin.observed_at if origin else source.observed_at,
                 record_json=_canonical_json(data),
             )
             if label := NODE_LABELS.get(name):

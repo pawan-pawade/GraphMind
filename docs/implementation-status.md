@@ -219,3 +219,178 @@ Decision commands took **0.154–0.159s** including startup and JSON output on t
 Assessments are generated on demand for one pair or application at a time. Economics assume full source retirement and incremental target cost. Plans identify actions for human review and preserve their evidence and recorded approval state.
 
 **Next phase after approval.** Phase 4 adds bounded agent orchestration and assessment history and verifies AC-15 through AC-18.
+
+## Phase 4 — Agent orchestration and assessment history
+
+**AC-15, AC-16, and AC-18 passed. AC-17 remains unverified.** The environment had no configured provider key and model, so the live provider was not called. Provider-stub and HTTP transport tests exercised the configured path locally.
+
+| Acceptance | Observed result |
+| --- | --- |
+| AC-15 | The offline SMS question ran six pinned Relate tools and returned the exact structured assessment, including `CONDITIONAL`, USD 70,000 estimated annual savings, and 10.3 months payback. Ambiguous and unknown entities required clarification. A saved clarification accepted one reply. |
+| AC-16 | Disallowed tools, extra arguments, snapshot mismatches, invalid references, and oversized plans were rejected before execution. Invented citations, conflicting decisions, and unsupported model prose fell back to the deterministic answer. A model timeout and write requests left assessment history and source facts untouched. |
+| AC-17 | **Unverified.** The adapter supports a configured Chat Completions provider, with up to two calls and a 30-second deadline per call. A stub completed both validated calls. The no-key CLI run performed zero model calls and was labeled `OFFLINE`. |
+| AC-18 | Reopened immutable assessments with exact inputs, rule version, trace, results, and evidence. A test-only CH001 snapshot changed the SMS impact from six to five while the original `baseline-v1` result and graph links remained intact. |
+
+Agent tools use a read-only Relate connection. A separate application-owned transaction creates the assessment and snapshot and target links after validation. To satisfy AC-16, rejected requests and invalid or timed-out provider turns return without saving. Successful offline runs and validated model runs are saved. Structured CLI analyses can be saved with `--save`. Business projection counts exclude derived assessment nodes and relationships. The model selects and orders allowed facts. The application renders the claims and values from deterministic tool results. [Relate Python client](https://relatedb.ai/docs/guides/embed/python/) · [Chat Completions API](https://developers.openai.com/api/reference/resources/chat)
+
+### Commands and results
+
+```bash
+phase1_dir=/tmp/graphmind-phase1.b9Lp96
+env -u VIRTUAL_ENV UV_PROJECT_ENVIRONMENT="$phase1_dir/venv" \
+  uv --cache-dir "$phase1_dir/cache" run --offline --locked \
+  --python .venv/bin/python --no-python-downloads python -m pytest -q
+```
+
+The full suite exited 0 with **107 passed in 8.18s**. The installed CLI also exited 0 for the following commands against a separate persistent demo store.
+
+```bash
+graphmind_cli=/tmp/graphmind-phase1.b9Lp96/venv/bin/graphmind
+demo_store=/tmp/graphmind-phase4-demo.CAYGHd/graph
+"$graphmind_cli" ingest --manifest data/manifest.json --store "$demo_store"
+"$graphmind_cli" ask 'Can we replace Legacy SMS Gateway with Notification Service, what breaks and what do we save?' \
+  --mode OFFLINE --snapshot baseline-v1 --store "$demo_store"
+"$graphmind_cli" ask 'Impact of Customer MDM' --mode LLM --snapshot baseline-v1 --store "$demo_store"
+"$graphmind_cli" history --snapshot baseline-v1 --store "$demo_store"
+"$graphmind_cli" assessment 400ad964-e075-4a93-8d36-5509caee6214 --store "$demo_store"
+"$graphmind_cli" health --store "$demo_store"
+```
+
+The SMS command took **0.237s** including startup and JSON output. The MDM command returned 11 required impacts in offline fallback. History reopened both saved entries, and health reported the original 144 business nodes and 306 business relationships.
+
+### Files and scope
+
+- `src/graphmind/agent/{__init__,planner,provider,tools,render,orchestrator}.py` and `src/graphmind/models/agent.py` define bounded plans, typed tools, the provider adapter, and evidence-linked explanations.
+- `src/graphmind/graph/{assessments,queries,snapshots}.py` and `src/graphmind/models/serialization.py` provide immutable history, evidence lookup, and business counts. `src/graphmind/cli.py` adds `ask`, `history`, `assessment`, and structured `--save`.
+- `tests/integration/test_agent_history.py` and `tests/unit/test_agent_provider.py` cover execution and persistence. `docs/implementation-status.md` records the observed results. Source datasets and golden fixtures were preserved.
+
+Configured LLM mode reads `GRAPHMIND_LLM_API_KEY`, `GRAPHMIND_LLM_MODEL`, and optionally `GRAPHMIND_LLM_BASE_URL`. The adapter also recognizes `OPENAI_API_KEY`, `OPENAI_MODEL`, and `OPENAI_BASE_URL`. The model must support Chat Completions JSON-object responses. Offline routing covers the documented prompt patterns. A clarification reply resumes locally on the original snapshot and counts against the original tool budget.
+
+**Next phase after approval.** Phase 5 implements the controlled update and Streamlit workspace. Live-provider verification remains open under AC-17.
+
+## Phase 5 — Controlled updates and Streamlit workspace
+
+**AC-19 through AC-22 passed** on Relate 1.6.0 and Streamlit 1.68.0. The full regression suite passed. AC-17 still requires live-provider verification. Source datasets and golden fixtures were preserved.
+
+| Acceptance | Observed result |
+| --- | --- |
+| AC-19 | CH001 published `after-ch001` with 145 nodes, 310 relationships, and 41 active integrations. A12 required impact fell from six applications to five, with A20 removed. S007 and S012 remained required. Consolidation remained `CONDITIONAL` and retirement remained `BLOCKED`. Invalid, stale, and conflicting batches preserved the current snapshot. Replay was idempotent, a forced failure rolled back the projection and pointer, and reopen preserved the result and original assessment. |
+| AC-20 | Streamlit AppTest exercised Portfolio, Graph explorer, Impact, Consolidation, Retirement, Agent, and Data & history against Relate. It verified direction, highlighted paths, inactive-link evidence, synthetic data and mode labels, comparison across snapshots, explicit confirmation, and historical assessment display. The installed launcher returned HTTP 200 for the workspace and health endpoint. Its ownership lease excluded independent CLI writers until shutdown. |
+| AC-21 | Initial ingestion took 0.255s and health reopened the baseline in 0.159s and the changed snapshot in 0.160s. Measured impact, consolidation, and retirement commands took 0.166–0.171s. The offline question took 0.213s. Tests enforced traversal depth, application, edge and evidence-path caps, the 100-node explorer display cap, and the agent call cap. No measured performance target was missed. |
+| AC-22 | Regression tests rejected paths that escape the source directory, unsupported operations, raw Cypher and tool injection. A hostile migration note stayed out of provider input and left graph facts untouched. The common-format credential scan found no matches in the 84 tracked or non-ignored files checked. |
+
+The update service reconstructs a validated source snapshot from persisted records. It publishes the child graph and current pointer in one Relate transaction. Changed integrations cite the change file and the integration ID from the operation. The child snapshot records the synthetic-delta coverage assumption. Reset changes the current selection to the original baseline and preserves history. A confirmed reapply from baseline can reselect an already published identical child. [Relate Python client](https://relatedb.ai/docs/guides/embed/python/)
+
+### Commands and results
+
+```bash
+phase5_dir=/tmp/graphmind-phase5.M8grVa
+uv --no-cache lock --python .venv/bin/python --no-python-downloads
+env -u VIRTUAL_ENV UV_PROJECT_ENVIRONMENT="$phase5_dir/venv" \
+  uv --cache-dir "$phase5_dir/cache" sync --locked --python .venv/bin/python --no-python-downloads
+uv --no-cache lock --check --offline --python .venv/bin/python --no-python-downloads
+
+env -u VIRTUAL_ENV UV_PROJECT_ENVIRONMENT="$phase5_dir/venv" \
+  uv --cache-dir "$phase5_dir/cache" run --offline --locked \
+  --python .venv/bin/python --no-python-downloads python -m pytest -q
+```
+
+Clean sync installed 44 packages. The full suite exited 0 with **117 passed in 15.16s**. The measurements are single command wall times on Ubuntu 22.04.5 under WSL2, CPython 3.12.16, Intel Core i9-13900HX, 32 logical CPUs, and about 31 GiB visible memory. Timings include CLI startup and output and exclude dependency installation. The setup required approved network access for locked package metadata and wheels. The local HTTP smoke check required approval after the sandbox blocked the loopback listener.
+
+```bash
+graphmind_cli=/tmp/graphmind-phase5.M8grVa/venv/bin/graphmind
+demo_store=/tmp/graphmind-phase5-demo.odDmcy/graph
+"$graphmind_cli" ingest --manifest data/manifest.json --store "$demo_store"
+"$graphmind_cli" health --store "$demo_store"
+"$graphmind_cli" impact A12 --store "$demo_store"
+"$graphmind_cli" ask 'Can we replace Legacy SMS Gateway with Notification Service, what breaks and what do we save?' --store "$demo_store"
+"$graphmind_cli" apply-change tests/fixtures/invalid_change.json --store "$demo_store"
+"$graphmind_cli" apply-change tests/fixtures/integration_change.json --store "$demo_store"
+"$graphmind_cli" impact A12 --store "$demo_store"
+"$graphmind_cli" consolidate A12 A11 --store "$demo_store"
+"$graphmind_cli" retire-assessment A12 --store "$demo_store"
+"$graphmind_cli" health --store "$demo_store"
+"$graphmind_cli" assessment dbc990d7-cf73-4331-a53d-24f156109641 --store "$demo_store"
+"$graphmind_cli" ui --store "$demo_store" --port 8765
+```
+
+The invalid batch returned `DANGLING_REFERENCE`. The valid batch took 0.381s. With the workspace running, `reset-demo --confirm --store "$demo_store"` returned `STORE_OWNED`. After shutdown the same command succeeded, and health returned the original business counts. In a regular checkout the workspace entry point is `uv run --locked graphmind ui --store storage/graphmind`. It binds to `127.0.0.1`. [Streamlit AppTest](https://docs.streamlit.io/develop/api-reference/app-testing/st.testing.v1.apptest) · [Streamlit Graphviz chart](https://docs.streamlit.io/develop/api-reference/charts/st.graphviz_chart)
+
+### Files and scope
+
+- `src/graphmind/models/changes.py`, `src/graphmind/ingestion/{changes,projection,validation}.py`, and `src/graphmind/graph/snapshots.py` validate changes, preserve provenance, and publish versioned context.
+- `src/graphmind/graph/{ownership,queries}.py` and `src/graphmind/cli.py` provide the store lease, portfolio and explorer reads, and the `apply-change`, `reset-demo`, and `ui` commands.
+- `src/graphmind/ui/{__init__,app,network}.py` implement the workspaces, bounded diagram, and tabular fallback. `pyproject.toml` and `uv.lock` pin Streamlit.
+- `tests/integration/{test_controlled_changes,test_streamlit_workspace}.py`, `tests/unit/test_network_display.py`, and `docs/implementation-status.md` cover and record the gate.
+
+The workspace is local and uses the synthetic fixtures supplied in the checkout. Graph display is limited to 100 nodes and 300 edges. Inactive integrations are shown as direct history links. Coverage for child snapshots depends on the recorded synthetic-delta assumption.
+
+**Next phase after approval.** Phase 6 covers packaging and demo verification. AC-17 remains open until configured live-provider execution is verified.
+
+## Phase 6 — Packaging and demo
+
+**Gate passed.** All P0 acceptance cases, AC-01 through AC-22, passed. GraphMind 0.1.0 installed as a non-editable package from a clean copy of the checkout using the locked dependencies. The verified environment was CPython 3.12.16 on Linux x86-64 under WSL2, uv 0.13.13, Relate SDK and CLI 1.6.0, Pydantic 2.14.4, Streamlit 1.68.0, and pytest 9.2.0.
+
+| Acceptance | Observed result |
+| --- | --- |
+| AC-01–03 | Validated 203 records across 13 source datasets, exercised invalid inputs and entity resolution, and ingested the baseline into Relate. A fresh process reopened 144 nodes, 306 relationships, and 41 active integrations. The standalone Relate CLI counted 20 baseline applications. |
+| AC-04–07 | The Relate demo found 11 required applications for Customer MDM, 12 for Customer PostgreSQL, and 10 required plus 1 potential for Notification Service. Regression tests verified exact paths, parallel integrations, inactive links, cycles, and depth truncation. |
+| AC-08–14 | Actual queries ranked A12 → A11, A18 → A19, and A03 → A04 in that order. The three decisions were `CONDITIONAL`, `READY_FOR_PLANNING`, and `BLOCKED` respectively. Tests verified exact financial and evidence fields, retirement decisions, and incomplete-input behavior. |
+| AC-15–16 | The offline SMS prompt completed with six trace entries and a saved assessment. Regression tests covered clarification, rejected tools, invalid citations, and conflicting model decisions. |
+| AC-17 | Gemini `gemini-3.1-flash-lite` completed the live SMS prompt with two model responses, six tools, and no fallback. The reopened assessment matched the structured Relate decision `CONDITIONAL` and the $70,000 estimated net annual savings, with 12 valid explanation citations. A separate MDM turn also completed in live mode with 11 required downstream applications. |
+| AC-18–19 | CH_BAD returned `DANGLING_REFERENCE` and preserved baseline health. CH001 created `after-ch001` with 145 nodes and 310 relationships, removed A20 from the required SMS impact set, and kept retirement `BLOCKED`. Independent Relate queries showed I037 inactive and I043 active. The saved assessment reopened with its original baseline result and rule version. |
+| AC-20–22 | The regression suite exercised all seven Streamlit workspaces, explicit confirmations, graph and agent bounds, path rejection, and tool allowlisting. The installed launcher returned HTTP 200 at `/` and `/_stcore/health`. Prior AC-21 timing measurements are recorded above. A credential-format scan found no matches across 87 tracked or nonignored files. |
+
+The original local model `gemini-3.8-flash` was listed by Gemini but timed out during planning. The live verification used `gemini-3.1-flash-lite` with the same configured key and endpoint. One Flash-Lite MDM explanation call returned `PROVIDER_UNAVAILABLE`. A retry completed planning and explanation. The recording plan uses deterministic offline mode for the MDM shot and the verified live configuration for the SMS shot. The ignored local configuration file was left as supplied. [Gemini OpenAI compatibility](https://ai.google.dev/gemini-api/docs/openai)
+
+### Commands and results
+
+The checkout and cache below were isolated under `/tmp`. The checkout excluded the original environment, credentials, and local graph. The clean install used a copy of the existing uv dependency cache and built GraphMind into the new environment’s `site-packages`.
+
+```bash
+# From the project checkout
+uv --no-cache lock --check --offline --python .venv/bin/python --no-python-downloads
+env PYTHONPATH=src .venv/bin/python -m pytest -q
+
+# From /tmp/graphmind-phase6.Sdb1J7/checkout
+phase6_dir=/tmp/graphmind-phase6.Sdb1J7
+python_bin=/home/atlas/projects/graphmind/.venv/bin/python
+demo_store="$phase6_dir/demo-store"
+env -u VIRTUAL_ENV uv --cache-dir "$phase6_dir/cache" sync --offline --locked \
+  --no-editable --python "$python_bin" --no-python-downloads
+env -u VIRTUAL_ENV uv --cache-dir "$phase6_dir/cache" run --offline --locked \
+  --no-editable --python "$python_bin" --no-python-downloads python -m pytest -q
+env -u VIRTUAL_ENV uv --cache-dir "$phase6_dir/cache" run --offline --locked \
+  --no-editable --python "$python_bin" --no-python-downloads python scripts/demo.py --store "$demo_store"
+.venv/bin/graphmind health --store "$demo_store"
+.venv/bin/graphmind health --store "$demo_store" --snapshot baseline-v1
+relate query 'MATCH (a:Application {snapshot_id: $snapshot}) RETURN count(a) AS applications' \
+  --database "$demo_store" --read-only --param snapshot=baseline-v1 --mode jsonl --max-rows 1 --timeout 2s
+relate query 'MATCH (consumer:Application)-[r:DEPENDS_ON {snapshot_id: $snapshot}]->(provider:Application) WHERE r.integration_id IN [$old, $replacement] RETURN consumer.id AS consumer, provider.id AS provider, r.integration_id AS integration, r.status AS status ORDER BY integration' \
+  --database "$demo_store" --read-only --param snapshot=after-ch001 --param old=I037 --param replacement=I043 \
+  --mode jsonl --max-rows 2 --timeout 2s
+```
+
+The lockfile check succeeded and the clean install installed 44 packages. The original environment returned **117 passed in 31.42s**. The clean environment returned **117 passed in 31.24s**. The demo exited 0. Its A12 required impact fell from six applications to five. With `UV_OFFLINE=1` and `UV_CACHE_DIR` set to the copied cache, the README commands `uv sync --locked --python 3.12` and `uv run --locked graphmind validate`, `ingest`, and `health` also succeeded. This run created and reopened the clean checkout’s default `storage/graphmind` store.
+
+The temporary harnesses invoked the real provider and local workspace with the following commands. The provider harness exported the three GraphMind settings to its own process. The workspace harness started the packaged `graphmind ui --store /tmp/graphmind-phase6.Sdb1J7/demo-store --port 8766`, checked both HTTP endpoints, and stopped the process.
+
+```bash
+phase6_dir=/tmp/graphmind-phase6.Sdb1J7
+env PYTHONPATH=src .venv/bin/python "$phase6_dir/live_provider.py"
+env PYTHONPATH=src .venv/bin/python "$phase6_dir/live_provider.py" gemini-3.1-flash-lite
+.venv/bin/python "$phase6_dir/recording_question.py"
+env PYTHONPATH=src .venv/bin/python "$phase6_dir/live_mdm.py" gemini-3.1-flash-lite
+.venv/bin/python "$phase6_dir/check_ui.py"
+"$phase6_dir/checkout/.venv/bin/graphmind" assessment 08c8b953-37dc-40c1-8e2a-ec539976bd47 --store "$phase6_dir/live-graph"
+git diff --check
+git diff --exit-code -- data tests/fixtures
+```
+
+### Files and scope
+
+- Updated `README.md` with install and test commands, synthetic provenance, graph inspection, live configuration, and limits.
+- Added `scripts/demo.py`, `docs/demo.md`, and `docs/submission-checklist.md` for the executable demo, recording, and submission handoff.
+- Updated `docs/implementation-status.md` with this gate. Source datasets, golden fixtures, application modules, and dependency pins were preserved.
+
+Phase 6 is the final planned MVP phase. Provider availability is external to the local graph and can trigger the labeled offline fallback. The repository publication, demo recording, and submission are owner tasks. [Official submission rules](https://relate.devpost.com/rules)

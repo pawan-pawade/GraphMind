@@ -136,6 +136,18 @@ MATCH (app:Application {_ACTIVE_APP})
 RETURN properties(app) AS application
 ORDER BY app.id SKIP $offset LIMIT $limit
 """
+ENTITY_CATALOG = """
+MATCH (n:Application|Resource {snapshot_id: $snapshot})
+RETURN properties(n) AS entity, labels(n)[0] AS kind
+ORDER BY n.id SKIP $offset LIMIT $limit
+"""
+PORTFOLIO = """
+MATCH (app:Application {snapshot_id: $snapshot, status: 'ACTIVE'})
+RETURN count(app) AS active_applications,
+       count(CASE WHEN app.lifecycle = 'LEGACY' THEN 1 END) AS legacy_applications,
+       coalesce(sum(app.annual_run_cost_usd), 0) AS annual_cost_usd,
+       count(app) - count(app.annual_run_cost_usd) AS unknown_costs
+"""
 MIGRATION_OPTIONS = f"""
 MATCH (source:Application {_ACTIVE_APP})<-[:REPLACES_SOURCE {{snapshot_id: $snapshot}}]-
       (option:MigrationOption {{snapshot_id: $snapshot}})-[:PROPOSES_TARGET {{snapshot_id: $snapshot}}]->
@@ -150,6 +162,18 @@ MATCH (i:Integration {snapshot_id: $snapshot})-[:OWNED_BY {snapshot_id: $snapsho
 WHERE i.id IN $ids
 RETURN i.id AS id, properties(owner) AS owner
 ORDER BY i.id SKIP $offset LIMIT $limit
+"""
+EVIDENCE_NODES = """
+MATCH (record {snapshot_id: $snapshot})
+WHERE record.evidence_id IN $ids
+RETURN properties(record) AS record
+ORDER BY record.evidence_id SKIP $offset LIMIT $limit
+"""
+EVIDENCE_RELATIONSHIPS = """
+MATCH (source {snapshot_id: $snapshot})-[link {snapshot_id: $snapshot}]->(target {snapshot_id: $snapshot})
+WHERE link.evidence_id IN $ids
+RETURN properties(link) AS record, source.id AS source_id, target.id AS target_id, type(link) AS relationship
+ORDER BY link.evidence_id, relationship, source_id, target_id SKIP $offset LIMIT $limit
 """
 
 
@@ -264,6 +288,14 @@ class GraphQueries:
     def active_applications(self) -> tuple[EntityFact, ...]:
         return tuple(_entity(row["application"], "Application") for row in self._pages(ACTIVE_APPLICATIONS))
 
+    def entity_catalog(self) -> tuple[EntityFact, ...]:
+        return tuple(_entity(row["entity"], row["kind"]) for row in self._pages(ENTITY_CATALOG))
+
+    def portfolio(self) -> dict[str, int]:
+        stats = self._read(PORTFOLIO)[0]
+        stats.update(self._read("MATCH (c:Capability {snapshot_id: $snapshot}) RETURN count(c) AS capabilities")[0])
+        return stats
+
     def migration_options(self, sources: list[str], targets: list[str]) -> dict[tuple[str, str], Evidence]:
         return {
             (row["source_id"], row["target_id"]): _evidence(row["option"])
@@ -275,3 +307,16 @@ class GraphQueries:
             row["id"]: _evidence(row["owner"])
             for row in self._pages(INTEGRATION_OWNERS, ids=integration_ids)
         }
+
+    def evidence_for(self, ids: list[str]) -> tuple[tuple[Evidence, ...], list[dict[str, str]]]:
+        records = {}
+        for row in self._pages(EVIDENCE_NODES, ids=ids):
+            fact = _evidence(row["record"])
+            records[fact.evidence_id] = fact
+        relationships = []
+        for row in self._pages(EVIDENCE_RELATIONSHIPS, ids=ids):
+            fact = _evidence(row["record"])
+            records.setdefault(fact.evidence_id, fact)
+            relationships.append({"evidence_id": fact.evidence_id, "source_id": row["source_id"],
+                                  "target_id": row["target_id"], "relationship": row["relationship"]})
+        return tuple(records[key] for key in sorted(records)), relationships
