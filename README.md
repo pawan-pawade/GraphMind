@@ -1,6 +1,6 @@
 # GraphMind
 
-GraphMind is a local Enterprise Application Intelligence Agent. It uses a persistent Relate graph to answer application and infrastructure outage questions, rank consolidation candidates, and assess retirement risk. Each result ties decisions to a snapshot, source records, and deterministic rules. The Streamlit workspace and CLI use the same services. [Relate Python SDK](https://relatedb.ai/docs/guides/embed/python/)
+GraphMind is a local Enterprise Application Intelligence Agent. It runs embedded **Relate in directory mode** to answer application and infrastructure outage questions, rank consolidation candidates, and assess retirement risk. Each result ties decisions to a snapshot, source records, and deterministic rules. The Streamlit workspace and CLI use the same services. [Relate Python SDK](https://relatedb.ai/docs/guides/embed/python/)
 
 ## Setup
 
@@ -45,7 +45,7 @@ Other sample questions include “Impact of Customer MDM”, “Impact of Custom
 
 ### Inspect the persistent graph
 
-The default embedded store is `storage/graphmind`, relative to the working directory. Use `--store` to select a different directory. The store is local and Git-ignored. After stopping the workspace, these commands open it independently and inspect the persisted baseline.
+Relate persists the graph to the `storage/graphmind` directory by default, relative to the working directory. Use `--store` to select a different directory. The store is local and Git-ignored. After stopping the workspace, these commands open it independently and inspect the persisted baseline.
 
 ```bash
 uv run --locked graphmind health --snapshot baseline-v1
